@@ -1,0 +1,4 @@
+U8g2
+DHT sensor library
+Adafruit Unified Sensor
+PubSubClient

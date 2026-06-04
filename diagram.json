@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "AstroShield IoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp",      "top": 0,    "left": 0,   "attrs": {} },
+    { "type": "wokwi-dht22",           "id": "dht",      "top": 0,    "left": -200,"attrs": {} },
+    { "type": "wokwi-pushbutton",      "id": "btn",      "top": 200,  "left": -100,"attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor",        "id": "r1",       "top": -92,  "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-led",             "id": "ledVerde", "top": -80,  "left": 163, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor",        "id": "r2",       "top": -92,  "left": 230, "attrs": { "value": "220" } },
+    { "type": "wokwi-led",             "id": "ledVerm",  "top": -80,  "left": 243, "attrs": { "color": "red" } },
+    { "type": "wokwi-ssd1306",         "id": "oled",     "top": -180, "left": 0,   "attrs": { "address": "0x3C" } }
+  ],
+  "connections": [
+    [ "esp:TX0",   "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0",   "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3",   "dht:VCC",  "red",    [] ],
+    [ "esp:GND.1", "dht:GND",  "black",  [] ],
+    [ "esp:D13",   "dht:SDA",  "yellow", [] ],
+
+    [ "esp:D25",   "btn:1.l",  "purple", [] ],
+    [ "esp:GND.2", "btn:2.l",  "black",  [] ],
+
+    [ "esp:D26",   "r1:1",     "green",  [] ],
+    [ "r1:2",      "ledVerde:A","green",  [] ],
+    [ "esp:GND.1", "ledVerde:C","black",  [] ],
+
+    [ "esp:D27",   "r2:1",     "red",    [] ],
+    [ "r2:2",      "ledVerm:A","red",    [] ],
+    [ "esp:GND.1", "ledVerm:C","black",  [] ],
+
+    [ "esp:D21",   "oled:SDA", "blue",   [] ],
+    [ "esp:D22",   "oled:SCL", "blue",   [] ],
+    [ "esp:3V3",   "oled:VCC", "red",    [] ],
+    [ "esp:GND.1", "oled:GND", "black",  [] ]
+  ],
+  "dependencies": {}
+}
