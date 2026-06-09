@@ -109,4 +109,4 @@ node-red
 
 - Repositorio: https://github.com/poiuytrewq01/AstroShield-IOT
 - Wokwi: https://wokwi.com/projects/465628218459149313
-- Video: (inserir link YouTube apos gravacao)
+- Video: https://youtu.be/broCG6L6sMk?si=G5kZgeYT4Qh-UJYo
